@@ -1,4 +1,5 @@
-﻿namespace VetControl
+﻿using System;
+namespace VetControl.Logica
 {
     // Clase que representa una mascota.
     public class Mascota
@@ -8,6 +9,22 @@
         public string Especie { get; set; } = "";
         public char Sexo { get; set; }
         public string Servicio { get; set; } = "";
+
+        // Fecha de registro de la mascota.
+        public DateTime FechaRegistro { get; private set; }
+
+        // Constructor de la mascota.
+        public Mascota(string nombre, string especie, int edad,
+            double peso, char sexo, string servicio)
+        {
+            Nombre = nombre;
+            Especie = especie;
+            Edad = edad;
+            Peso = peso;
+            Sexo = sexo;
+            Servicio = servicio;
+            FechaRegistro = DateTime.Now;
+        }
 
         // Campos privados.
         private int edad;
@@ -78,7 +95,7 @@
             }
         }
         // Obtiene el precio del servicio seleccionado.
-        public decimal ObtenerCostoBase()
+        public virtual decimal ObtenerCostoBase()
         {
             switch (Servicio)
             {
@@ -134,9 +151,38 @@
                    Especie + " - " + ObtenerEtapa() + " - " +
                    Servicio + " - ₡" + CalcularTotal().ToString("0.##");
         }
+        // Edad calculada en meses.
+        public int EdadEnMeses
+        {
+            get { return CalcularEdadEnMeses(); }
+        }
+
+        // Etapa calculada de la mascota.
+        public string Etapa
+        {
+            get { return ObtenerEtapa(); }
+        }
+
+        // Total calculado de la mascota.
+        public decimal Total
+        {
+            get { return CalcularTotal(); }
+        }
+    // Calcula la fecha del próximo control.
+public DateTime ProximoControl
+        {
+            get
+            {
+                if (Etapa == "Cachorro")
+                    return FechaRegistro.Date.AddDays(30);
+                else if (Etapa == "Adulto")
+                    return FechaRegistro.Date.AddDays(365);
+                else
+                    return FechaRegistro.Date.AddDays(180);
+            }
+        }
 
     }
-  }
-
+}
 
 
