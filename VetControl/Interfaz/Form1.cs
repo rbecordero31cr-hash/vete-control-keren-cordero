@@ -46,6 +46,12 @@ namespace VetControl
         {
             lblTotal.Text = "Mascotas: " + gestor.CantidadMascotas();
 
+            lblResumenPerros.Text =
+            "Perros: " + gestor.ContarPorEspecie("Perro");
+
+            lblResumenGatos.Text =
+                "Gatos: " + gestor.ContarPorEspecie("Gato");
+
             lblResumen.Text =
                 "Cachorros: " + gestor.ContarPorEtapa("Cachorro") +
                 " · Adultos: " + gestor.ContarPorEtapa("Adulto") +
@@ -429,5 +435,20 @@ namespace VetControl
         {
 
         }
+
+        private void lblResumenPerros_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void dgvMascotas_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+  
+    private void pnlEncabezado_Paint(object sender, PaintEventArgs e)
+        {
+        }
+
     }
-}
+  }

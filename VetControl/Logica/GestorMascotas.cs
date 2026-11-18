@@ -73,5 +73,21 @@ namespace VetControl.Logica
 
             return cantidad;
         }
+        // Cuenta las mascotas según su especie.
+        public int ContarPorEspecie(string especie)
+        {
+            int cantidad = 0;
+
+            foreach (Mascota mascota in mascotas)
+            {
+                if (mascota.Especie.Equals(
+                    especie, StringComparison.OrdinalIgnoreCase))
+                {
+                    cantidad++;
+                }
+            }
+
+            return cantidad;
+        }
     }
 }

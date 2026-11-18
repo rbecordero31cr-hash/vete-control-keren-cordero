@@ -351,6 +351,7 @@
             dgvMascotas.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvMascotas.Size = new Size(995, 381);
             dgvMascotas.TabIndex = 27;
+            dgvMascotas.CellContentClick += dgvMascotas_CellContentClick;
             dgvMascotas.CellDoubleClick += dgvMascotas_CellDoubleClick;
             // 
             // pnlEncabezado
@@ -365,6 +366,7 @@
             pnlEncabezado.Name = "pnlEncabezado";
             pnlEncabezado.Size = new Size(1342, 77);
             pnlEncabezado.TabIndex = 28;
+            pnlEncabezado.Paint += this.pnlEncabezado_Paint;
             // 
             // lblFecha
             // 
@@ -509,6 +511,7 @@
             lblResumenPerros.Size = new Size(60, 17);
             lblResumenPerros.TabIndex = 2;
             lblResumenPerros.Text = "Perros: 0";
+            lblResumenPerros.Click += lblResumenPerros_Click;
             // 
             // lblTituloResumen
             // 
