@@ -4,6 +4,8 @@ namespace VetControl.Logica
     // Clase que representa una mascota.
     public class Mascota
     {
+        // Identificador de la mascota en la base de datos.
+        public int Id { get; set; }
         // Propiedades automáticas.
         public string Nombre { get; set; } = "";
         public string Especie { get; set; } = "";
@@ -24,6 +26,20 @@ namespace VetControl.Logica
             Sexo = sexo;
             Servicio = servicio;
             FechaRegistro = DateTime.Now;
+        }
+
+        // Constructor para recuperar una mascota desde la base de datos.
+        public Mascota(int id, string nombre, string especie, int edad,
+            double peso, char sexo, string servicio, DateTime fechaRegistro)
+        {
+            Id = id;
+            Nombre = nombre;
+            Especie = especie;
+            Edad = edad;
+            Peso = peso;
+            Sexo = sexo;
+            Servicio = servicio;
+            FechaRegistro = fechaRegistro;
         }
 
         // Campos privados.

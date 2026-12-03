@@ -13,6 +13,15 @@ namespace VetControl.Logica
         {
         }
 
+
+        // Constructor para recuperar un perro desde la base de datos.
+        public Perro(int id, string nombre, int edad, double peso,
+            char sexo, string servicio, DateTime fechaRegistro)
+            : base(id, nombre, "Perro", edad, peso, sexo, servicio, fechaRegistro)
+        {
+        }
+
+
         // Aplica un costo especial a perros de más de 20 kg.
         public override decimal ObtenerCostoBase()
         {

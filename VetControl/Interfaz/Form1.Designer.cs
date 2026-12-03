@@ -33,7 +33,6 @@
             txtNombre = new TextBox();
             Nombre = new Label();
             label1 = new Label();
-            txtEspecie = new TextBox();
             label2 = new Label();
             label3 = new Label();
             label4 = new Label();
@@ -61,6 +60,7 @@
             lblFecha = new Label();
             lblSubtitulo = new Label();
             pnlDatos = new Panel();
+            cboEspecie = new ComboBox();
             lblDatosTitulo = new Label();
             pnlInformacion = new Panel();
             lblInfoTitulo = new Label();
@@ -71,6 +71,11 @@
             lblResumenPerros = new Label();
             lblTituloResumen = new Label();
             btnFicha = new Button();
+            txtBuscar = new TextBox();
+            btnBuscar = new Button();
+            btnMostrarTodas = new Button();
+            lblBuscarMascota = new Label();
+            btnGuardarCambios = new Button();
             cmsLista.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvMascotas).BeginInit();
@@ -120,15 +125,6 @@
             label1.Size = new Size(87, 30);
             label1.TabIndex = 3;
             label1.Text = "Especie:";
-            // 
-            // txtEspecie
-            // 
-            txtEspecie.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtEspecie.Location = new Point(178, 100);
-            txtEspecie.Name = "txtEspecie";
-            txtEspecie.Size = new Size(135, 35);
-            txtEspecie.TabIndex = 4;
-            txtEspecie.TextChanged += txtEspecie_TextChanged;
             // 
             // label2
             // 
@@ -344,13 +340,14 @@
             dgvMascotas.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvMascotas.BackgroundColor = Color.FromArgb(224, 224, 224);
             dgvMascotas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvMascotas.Location = new Point(347, 76);
+            dgvMascotas.Location = new Point(347, 173);
             dgvMascotas.MultiSelect = false;
             dgvMascotas.Name = "dgvMascotas";
             dgvMascotas.ReadOnly = true;
             dgvMascotas.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvMascotas.Size = new Size(995, 381);
+            dgvMascotas.Size = new Size(995, 266);
             dgvMascotas.TabIndex = 27;
+            dgvMascotas.CellClick += dgvMascotas_CellContentClick;
             dgvMascotas.CellContentClick += dgvMascotas_CellContentClick;
             dgvMascotas.CellDoubleClick += dgvMascotas_CellDoubleClick;
             // 
@@ -366,7 +363,7 @@
             pnlEncabezado.Name = "pnlEncabezado";
             pnlEncabezado.Size = new Size(1342, 77);
             pnlEncabezado.TabIndex = 28;
-            pnlEncabezado.Paint += this.pnlEncabezado_Paint;
+            pnlEncabezado.Paint += pnlEncabezado_Paint;
             // 
             // lblFecha
             // 
@@ -395,13 +392,13 @@
             // 
             pnlDatos.BackColor = Color.LavenderBlush;
             pnlDatos.BorderStyle = BorderStyle.FixedSingle;
+            pnlDatos.Controls.Add(cboEspecie);
             pnlDatos.Controls.Add(lblDatosTitulo);
             pnlDatos.Controls.Add(Nombre);
             pnlDatos.Controls.Add(txtNombre);
             pnlDatos.Controls.Add(lblServicios);
             pnlDatos.Controls.Add(label1);
             pnlDatos.Controls.Add(lstServicios);
-            pnlDatos.Controls.Add(txtEspecie);
             pnlDatos.Controls.Add(label2);
             pnlDatos.Controls.Add(txtEdad);
             pnlDatos.Controls.Add(label3);
@@ -413,6 +410,17 @@
             pnlDatos.Size = new Size(350, 385);
             pnlDatos.TabIndex = 29;
             pnlDatos.Paint += pnlDatos_Paint;
+            // 
+            // cboEspecie
+            // 
+            cboEspecie.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboEspecie.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cboEspecie.FormattingEnabled = true;
+            cboEspecie.Location = new Point(178, 100);
+            cboEspecie.Name = "cboEspecie";
+            cboEspecie.Size = new Size(135, 38);
+            cboEspecie.TabIndex = 28;
+            cboEspecie.SelectedIndexChanged += cboEspecie_SelectedIndexChanged;
             // 
             // lblDatosTitulo
             // 
@@ -538,12 +546,71 @@
             btnFicha.UseVisualStyleBackColor = false;
             btnFicha.Click += btnFicha_Click;
             // 
+            // txtBuscar
+            // 
+            txtBuscar.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtBuscar.Location = new Point(366, 126);
+            txtBuscar.Name = "txtBuscar";
+            txtBuscar.Size = new Size(393, 35);
+            txtBuscar.TabIndex = 29;
+            // 
+            // btnBuscar
+            // 
+            btnBuscar.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnBuscar.Location = new Point(781, 121);
+            btnBuscar.Name = "btnBuscar";
+            btnBuscar.Size = new Size(118, 40);
+            btnBuscar.TabIndex = 33;
+            btnBuscar.Text = "Buscar";
+            btnBuscar.UseVisualStyleBackColor = true;
+            btnBuscar.Click += btnBuscar_Click;
+            // 
+            // btnMostrarTodas
+            // 
+            btnMostrarTodas.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnMostrarTodas.Location = new Point(923, 121);
+            btnMostrarTodas.Name = "btnMostrarTodas";
+            btnMostrarTodas.Size = new Size(160, 40);
+            btnMostrarTodas.TabIndex = 34;
+            btnMostrarTodas.Text = "Mostrar todas";
+            btnMostrarTodas.UseVisualStyleBackColor = true;
+            btnMostrarTodas.Click += btnMostrarTodas_Click;
+            // 
+            // lblBuscarMascota
+            // 
+            lblBuscarMascota.AutoSize = true;
+            lblBuscarMascota.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblBuscarMascota.ForeColor = Color.DeepPink;
+            lblBuscarMascota.Location = new Point(366, 85);
+            lblBuscarMascota.Name = "lblBuscarMascota";
+            lblBuscarMascota.Size = new Size(168, 30);
+            lblBuscarMascota.TabIndex = 35;
+            lblBuscarMascota.Text = "Buscar Mascotas";
+            // 
+            // btnGuardarCambios
+            // 
+            btnGuardarCambios.BackColor = Color.FromArgb(255, 192, 255);
+            btnGuardarCambios.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnGuardarCambios.ForeColor = Color.DeepPink;
+            btnGuardarCambios.Location = new Point(378, 546);
+            btnGuardarCambios.Name = "btnGuardarCambios";
+            btnGuardarCambios.Size = new Size(184, 43);
+            btnGuardarCambios.TabIndex = 36;
+            btnGuardarCambios.Text = "Guardar cambios";
+            btnGuardarCambios.UseVisualStyleBackColor = false;
+            btnGuardarCambios.Click += btnGuardarCambios_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(13F, 30F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Thistle;
             ClientSize = new Size(1342, 679);
+            Controls.Add(btnGuardarCambios);
+            Controls.Add(lblBuscarMascota);
+            Controls.Add(btnMostrarTodas);
+            Controls.Add(btnBuscar);
+            Controls.Add(txtBuscar);
             Controls.Add(btnFicha);
             Controls.Add(pnlResumen);
             Controls.Add(pnlEncabezado);
@@ -573,6 +640,7 @@
             pnlResumen.ResumeLayout(false);
             pnlResumen.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -581,7 +649,6 @@
         private TextBox txtNombre;
         private Label Nombre;
         private Label label1;
-        private TextBox txtEspecie;
         private Label label2;
         private Label label3;
         private Label label4;
@@ -619,5 +686,11 @@
         private Label lblResumen;
         private Label lblFecha;
         private Button btnFicha;
+        private ComboBox cboEspecie;
+        private TextBox txtBuscar;
+        private Button btnMostrarTodas;
+        private Button btnBuscar;
+        private Label lblBuscarMascota;
+        private Button btnGuardarCambios;
     }
 }

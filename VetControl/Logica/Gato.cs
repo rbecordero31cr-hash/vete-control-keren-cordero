@@ -14,6 +14,15 @@ namespace VetControl.Logica
         {
         }
 
+
+        // Constructor para recuperar un gato desde la base de datos.
+        public Gato(int id, string nombre, int edad, double peso,
+            char sexo, string servicio, DateTime fechaRegistro)
+            : base(id, nombre, "Gato", edad, peso, sexo, servicio, fechaRegistro)
+        {
+        }
+
+
         // Aplica un costo especial al baño de gatos.
         public override decimal ObtenerCostoBase()
         {

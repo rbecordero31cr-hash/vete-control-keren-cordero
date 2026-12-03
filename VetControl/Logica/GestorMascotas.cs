@@ -1,52 +1,65 @@
 ﻿using System;
 using System.Collections.Generic;
+using VetControl.Datos;
 
 namespace VetControl.Logica
 {
     // Administra la lista de mascotas.
     public class GestorMascotas
     {
-        private List<Mascota> mascotas = new List<Mascota>();
+        private MascotaDatos datos = new MascotaDatos();
 
         // Agrega una mascota si no existe otra con el mismo nombre.
         public bool Agregar(Mascota m)
         {
-            foreach (Mascota mascota in mascotas)
-            {
-                if (mascota.Nombre.Equals(
-                    m.Nombre, StringComparison.OrdinalIgnoreCase))
-                {
-                    return false;
-                }
-            }
+            if (datos.ExisteNombre(m.Nombre, 0))
+                return false;
 
-            mascotas.Add(m);
+            datos.Insertar(m);
             return true;
         }
-
-        // Elimina una mascota por su posición.
-        public void Eliminar(int indice)
+        // Modifica una mascota existente.
+        public bool Modificar(Mascota m)
         {
-            if (indice >= 0 && indice < mascotas.Count)
-                mascotas.RemoveAt(indice);
+            if (datos.ExisteNombre(m.Nombre, m.Id))
+                return false;
+
+            return datos.Modificar(m);
         }
 
-        // Limpia la lista de mascotas.
+        // Elimina una mascota mediante su identificador.
+        public void Eliminar(int id)
+        {
+            datos.Eliminar(id);
+        }
+
+        // Elimina todas las mascotas de la base de datos.
         public void Limpiar()
         {
-            mascotas.Clear();
+            datos.EliminarTodas();
         }
 
-        // Devuelve una copia de la lista.
+        // Devuelve todas las mascotas registradas en MySQL.
         public List<Mascota> ObtenerTodas()
         {
-            return new List<Mascota>(mascotas);
+            return datos.Listar();
         }
 
-        // Devuelve la cantidad de mascotas.
+        // Busca mascotas por una parte de su nombre.
+        public List<Mascota> Buscar(string texto)
+        {
+            return datos.Buscar(texto.Trim());
+        }
+
+        // Obtiene las especies disponibles en la base de datos.
+        public List<string> ObtenerEspecies()
+        {
+            return datos.ListarEspecies();
+        }
+        // Devuelve la cantidad de mascotas registradas.
         public int CantidadMascotas()
         {
-            return mascotas.Count;
+            return ObtenerTodas().Count;
         }
 
         // Calcula los ingresos totales.
@@ -54,7 +67,7 @@ namespace VetControl.Logica
         {
             decimal total = 0;
 
-            foreach (Mascota mascota in mascotas)
+            foreach (Mascota mascota in ObtenerTodas())
                 total += mascota.Total;
 
             return total;
@@ -65,7 +78,7 @@ namespace VetControl.Logica
         {
             int cantidad = 0;
 
-            foreach (Mascota mascota in mascotas)
+            foreach (Mascota mascota in ObtenerTodas())
             {
                 if (mascota.Etapa == etapa)
                     cantidad++;
@@ -78,7 +91,7 @@ namespace VetControl.Logica
         {
             int cantidad = 0;
 
-            foreach (Mascota mascota in mascotas)
+            foreach (Mascota mascota in ObtenerTodas())
             {
                 if (mascota.Especie.Equals(
                     especie, StringComparison.OrdinalIgnoreCase))
